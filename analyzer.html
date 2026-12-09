@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>
+        AutoML Studio
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="predict.html" class="nav-link">Predict Model</a>
+        <a href="clean.html" class="nav-link">Clean Data</a>
+        <a href="duplicates.html" class="nav-link">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link is-active">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="/#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+  <main class="page clean-page">
+    <section class="app-card clean-card analyzer-card" aria-labelledby="analyzer-title">
+      <header class="app-header">
+        <p class="eyebrow">AutoML Studio</p>
+        <h1 id="analyzer-title">Dataset Analyzer</h1>
+        <p class="subtitle">Understand your dataset’s structure, quality, and possible machine-learning tasks. Analysis does not change your data or train a model.</p>
+      </header>
+
+      <section class="clean-section" aria-labelledby="analyzer-upload-heading">
+        <h2 id="analyzer-upload-heading">Upload Dataset</h2>
+        <form id="analyzer-form" class="analyzer-upload-form">
+          <label for="analyzer-file">Choose a CSV or Excel file</label>
+          <input id="analyzer-file" class="text-input" type="file" accept=".csv,.xls,.xlsx" required>
+          <p id="analyzer-filename" class="columns-note">CSV, XLS, or XLSX · up to 25 MB</p>
+          <button id="analyze-dataset" class="primary-btn" type="submit">Analyze Dataset</button>
+        </form>
+        <p id="analyzer-status" class="clean-status" role="status" aria-live="polite"></p>
+        <p id="analyzer-error" class="clean-error" role="alert" hidden></p>
+      </section>
+
+      <div id="analysis-results" hidden>
+        <section class="clean-section" aria-labelledby="overview-heading">
+          <div class="clean-section-heading">
+            <div>
+              <h2 id="overview-heading">Dataset Overview</h2>
+              <p id="analyzer-source" class="columns-note"></p>
+            </div>
+          </div>
+          <div class="quality-summary analyzer-overview">
+            <div class="quality-stat"><span>Total Rows</span><strong id="overview-rows">0</strong></div>
+            <div class="quality-stat"><span>Total Columns</span><strong id="overview-columns">0</strong></div>
+            <div class="quality-stat"><span>Dataset File Size</span><strong id="overview-file-size">—</strong></div>
+            <div class="quality-stat"><span>Numerical Columns</span><strong id="overview-numerical">0</strong></div>
+            <div class="quality-stat"><span>Categorical Columns</span><strong id="overview-categorical">0</strong></div>
+            <div class="quality-stat"><span>Total Missing Values</span><strong id="overview-missing">0</strong></div>
+            <div class="quality-stat"><span>Dataset Completeness</span><strong id="overview-completeness">0%</strong></div>
+          </div>
+        </section>
+
+        <section class="clean-section" aria-labelledby="task-heading">
+          <h2 id="task-heading">Suggested Machine Learning Task</h2>
+          <div class="analyzer-task-card">
+            <p class="columns-note">Suggested task</p>
+            <strong id="suggested-task" class="analyzer-task-name"></strong>
+            <p id="task-reason"></p>
+            <p id="task-alternatives" class="columns-note"></p>
+          </div>
+          <div class="analyzer-choices">
+            <div class="form-group">
+              <label for="task-select">Task type (change if needed)</label>
+              <select id="task-select" class="clean-select">
+                <option value="regression">Regression</option>
+                <option value="classification">Classification</option>
+                <option value="clustering">Clustering</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="target-select">Output / target column</label>
+              <select id="target-select" class="clean-select">
+                <option value="">No target column (clustering)</option>
+              </select>
+              <p id="target-guidance" class="columns-note"></p>
+            </div>
+            <div class="form-group">
+              <label for="feature-select">Suggested input features (select one or more)</label>
+              <select id="feature-select" class="clean-select analyzer-multi-select" multiple size="6"></select>
+              <p id="feature-guidance" class="columns-note"></p>
+            </div>
+          </div>
+          <div class="analyzer-insight-grid">
+            <section class="analyzer-subsection" aria-labelledby="example-heading">
+              <h3 id="example-heading">Example: How Machine Learning Works on This Dataset</h3>
+              <p class="columns-note">Illustration from an actual uploaded row. No prediction is generated.</p>
+              <div id="example-inputs" class="analyzer-example-values"></div>
+              <div id="example-output" class="analyzer-example-output"></div>
+              <p id="example-note" class="columns-note"></p>
+            </section>
+            <section class="analyzer-subsection" aria-labelledby="recommendation-heading">
+              <h3 id="recommendation-heading">Implemented Model Recommendations</h3>
+              <ul id="model-recommendations" class="analyzer-recommendations"></ul>
+            </section>
+          </div>
+        </section>
+
+        <details class="clean-section analyzer-details">
+          <summary>Column Information</summary>
+          <p class="columns-note">Sample values are taken from the uploaded dataset. Tables scroll horizontally when needed.</p>
+          <div class="table-scroll">
+            <table class="clean-table analyzer-table">
+              <thead><tr><th>Column Name</th><th>Data Type</th><th>Non-Null</th><th>Missing</th><th>Missing %</th><th>Unique</th><th>Sample Values</th></tr></thead>
+              <tbody id="column-info-body"></tbody>
+            </table>
+          </div>
+        </details>
+
+        <section class="clean-section" aria-labelledby="statistics-heading">
+          <h2 id="statistics-heading">Statistical Analysis</h2>
+          <div class="form-group analyzer-stat-select">
+            <label for="statistics-column">Select a column for detailed statistics</label>
+            <select id="statistics-column" class="clean-select"></select>
+          </div>
+          <div id="column-statistics" class="table-scroll">
+            <table class="clean-table analyzer-stat-table">
+              <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+              <tbody id="statistics-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <details class="clean-section analyzer-details">
+          <summary>Missing Value Analysis</summary>
+          <p id="missing-summary" class="columns-note"></p>
+          <div class="table-scroll">
+            <table class="clean-table analyzer-table">
+              <thead><tr><th>Column</th><th>Missing Values</th><th>Missing %</th></tr></thead>
+              <tbody id="missing-info-body"></tbody>
+            </table>
+          </div>
+          <div id="missing-chart-message" class="analyzer-chart-message" hidden></div>
+          <img id="missing-chart" class="analyzer-chart" alt="Missing values by column chart" hidden>
+        </details>
+
+        <details class="clean-section analyzer-details">
+          <summary>Duplicate Record Analysis</summary>
+          <p class="columns-note">Exact full-row matching across every column. This page does not remove or modify records.</p>
+          <div class="quality-summary analyzer-duplicate-stats">
+            <div class="quality-stat"><span>Total Rows</span><strong id="duplicate-total-rows">0</strong></div>
+            <div class="quality-stat"><span>Unique Rows</span><strong id="duplicate-unique-rows">0</strong></div>
+            <div class="quality-stat"><span>Duplicate Rows (removable)</span><strong id="duplicate-removable-rows">0</strong></div>
+            <div class="quality-stat"><span>Duplicate Percentage</span><strong id="duplicate-percentage">0%</strong></div>
+          </div>
+          <p id="analyzer-no-duplicates" class="duplicate-empty" hidden>No duplicate records found in this dataset.</p>
+          <div id="analyzer-duplicate-table-wrap" class="table-scroll" hidden>
+            <table class="clean-table analyzer-table">
+              <thead id="analyzer-duplicate-head"></thead>
+              <tbody id="analyzer-duplicate-body"></tbody>
+            </table>
+          </div>
+          <div id="analyzer-duplicate-pagination" class="duplicate-pagination" hidden>
+            <button id="analyzer-duplicate-previous" class="secondary-btn" type="button">Previous</button>
+            <span id="analyzer-duplicate-page" class="columns-note"></span>
+            <button id="analyzer-duplicate-next" class="secondary-btn" type="button">Next</button>
+          </div>
+        </details>
+
+        <section class="clean-section" aria-labelledby="visualization-heading">
+          <h2 id="visualization-heading">Data Visualization</h2>
+          <div class="analyzer-chart-controls">
+            <div class="form-group">
+              <label for="chart-column">Column</label>
+              <select id="chart-column" class="clean-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="chart-kind">Chart type</label>
+              <select id="chart-kind" class="clean-select"></select>
+            </div>
+            <button id="show-column-chart" class="secondary-btn" type="button">Show Chart</button>
+          </div>
+          <p id="column-chart-message" class="analyzer-chart-message" role="status"></p>
+          <img id="column-chart" class="analyzer-chart" alt="Selected column distribution chart" hidden>
+          <div class="analyzer-correlation-section">
+            <h3>Numerical Correlation Heatmap</h3>
+            <p id="correlation-chart-message" class="columns-note"></p>
+            <img id="correlation-chart" class="analyzer-chart analyzer-heatmap" alt="Correlation heatmap for numerical columns" hidden>
+          </div>
+        </section>
+
+        <section class="clean-section" aria-labelledby="quality-heading">
+          <h2 id="quality-heading">Dataset Quality Summary</h2>
+          <ul id="quality-observations" class="analyzer-quality-list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">AutoML Studio</p>
+      <p>Built for faster, data-driven decisions.</p>
+    </div>
+  </footer>
+  <script src="nav.js"></script>
+  <script src="analyzer.js"></script>
+</body>
+</html>

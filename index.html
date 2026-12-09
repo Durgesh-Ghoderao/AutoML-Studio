@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>
+        AutoML Studio
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link is-active">Home</a>
+        <a href="predict.html" class="nav-link">Predict Model</a>
+        <a href="clean.html" class="nav-link">Clean Data</a>
+        <a href="duplicates.html" class="nav-link">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">AutoML Studio</p>
+      <h1 id="hero-heading">Your Data. Smarter Decisions.</h1>
+      <p class="hero-copy">
+        Upload a dataset, train a model, and turn raw tables into clear predictions —
+        without writing machine learning code.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="predict.html">Start Predicting</a>
+        <a class="ghost-btn" href="#tools">Explore tools</a>
+      </div>
+    </section>
+
+    <section id="tools" class="tools" aria-labelledby="tools-heading">
+      <div class="section-heading">
+        <h2 id="tools-heading">Platform tools</h2>
+        <p>Choose a workflow. Predict Model is live today; the other tools will connect in later phases.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card">
+          <span class="tool-icon" aria-hidden="true">PM</span>
+          <h3>Predict Model</h3>
+          <p>Upload CSV or Excel data, pick classification, regression, or clustering, and train a model automatically.</p>
+          <a class="primary-btn" href="predict.html">Open Predict Model</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" aria-hidden="true">CD</span>
+          <h3>Clean Data</h3>
+          <p>Prepare messy datasets with missing values, inconsistent types, and formatting issues before training.</p>
+          <a class="secondary-btn" href="clean.html">Open Clean Data</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" aria-hidden="true">FD</span>
+          <h3>Find Duplicates</h3>
+          <p>Spot repeated rows so your analysis and model scores are not inflated by duplicate records.</p>
+          <a class="secondary-btn" href="duplicates.html">Open Find Duplicates</a>
+        </article>
+        <article class="tool-card">
+          <span class="tool-icon" aria-hidden="true">AI</span>
+          <h3>AI Assistant</h3>
+          <p>Ask questions about your dataset and get guided next steps for analysis and model setup.</p>
+          <a class="secondary-btn" href="assistant.html">Open AI Assistant</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-heading">
+      <div class="about-card">
+        <div class="about-intro">
+          <p class="about-eyebrow">ABOUT THE PROJECT</p>
+          <h2 id="about-heading">AutoML Studio — an intelligent machine learning workspace</h2>
+          <p class="about-lead">AutoML Studio brings dataset exploration, preparation, and model-based prediction together in one browser-based application. It is designed to make common machine-learning workflows easier to follow while keeping the underlying data and evaluation visible.</p>
+        </div>
+
+        <section class="about-block" aria-labelledby="about-purpose-heading">
+          <h3 id="about-purpose-heading">Purpose</h3>
+          <p class="about-copy">The project helps learners and practitioners work through practical dataset tasks without building every step by hand. Each tool has a focused role, from understanding data quality to preparing a prediction output.</p>
+          <div class="about-purpose-grid">
+            <article class="about-purpose-item"><strong>Explore with context</strong><span>Review dataset structure, column summaries, distributions, missing values, and data-quality observations.</span></article>
+            <article class="about-purpose-item"><strong>Prepare data carefully</strong><span>Choose cleaning actions and inspect exact duplicate rows before downloading prepared data.</span></article>
+            <article class="about-purpose-item"><strong>Run practical predictions</strong><span>Select a target and features, compare supported models, and review task-appropriate results.</span></article>
+          </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="about-modules-heading">
+          <h3 id="about-modules-heading">What the platform offers</h3>
+          <div class="about-module-grid">
+            <article class="about-module">
+              <span class="about-module-label">01 · PREDICTION</span>
+              <h4>Predict Data</h4>
+              <p>Upload a CSV or Excel dataset, choose a target, features, and problem type, then train and compare supported models. Classification supports Random Forest and Logistic Regression; regression supports Random Forest and Decision Tree; clustering uses K-Means.</p>
+              <p>Results include available task-specific metrics and graphs, generated predictions, and an Excel output. The current preprocessing drops rows with missing selected data and one-hot encodes categorical features.</p>
+            </article>
+            <article class="about-module">
+              <span class="about-module-label">02 · PREPARATION</span>
+              <h4>Clean Data</h4>
+              <p>Inspect missing values, whitespace, data types, and numeric infinities. Choose supported per-column actions such as mean, median, mode, or custom-value filling, row removal, whitespace trimming, infinity handling, and suggested safe numeric conversion.</p>
+              <p>Review the cleaned preview and before-and-after summary, then download the cleaned dataset as CSV or Excel.</p>
+            </article>
+            <article class="about-module">
+              <span class="about-module-label">03 · DATA QUALITY</span>
+              <h4>Find Duplicate Data</h4>
+              <p>Find exact full-row duplicates across all columns, including the first row in each repeated group. Remove only subsequent copies while keeping the first occurrence, then preview and download the result.</p>
+            </article>
+            <article class="about-module">
+              <span class="about-module-label">04 · EXPLORATION</span>
+              <h4>Dataset Analyzer</h4>
+              <p>Review dataset and column summaries, missing-value and duplicate observations, numeric and categorical distributions, and supported charts such as histograms, box plots, bar charts, and correlation heatmaps.</p>
+              <p>The analyzer can suggest task types, targets, and features for the user to review. It analyzes and recommends; it does not train a model or change the dataset.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="about-stack-heading">
+          <h3 id="about-stack-heading">Technologies used</h3>
+          <div class="about-stack-grid">
+            <div class="about-stack-item"><strong>Application</strong><span>Python · Flask</span><small>Web routes and server-side workflows</small></div>
+            <div class="about-stack-item"><strong>Frontend</strong><span>HTML · CSS · JavaScript</span><small>Responsive pages, interactions, and theme support</small></div>
+            <div class="about-stack-item"><strong>Data and machine learning</strong><span>Pandas · NumPy · Scikit-learn</span><small>Tabular processing, model training, and evaluation</small></div>
+            <div class="about-stack-item"><strong>Charts and spreadsheets</strong><span>Matplotlib · OpenPyXL · xlrd · xlwt</span><small>Visualizations and CSV/Excel workflows</small></div>
+          </div>
+        </section>
+
+        <section class="about-block" aria-labelledby="about-workflow-heading">
+          <h3 id="about-workflow-heading">Typical workflow</h3>
+          <p class="about-copy">Use the steps that fit your task; the tools can also be used independently.</p>
+          <ol class="about-workflow">
+            <li><span>1</span><strong>Upload</strong><small>Choose a CSV or Excel dataset.</small></li>
+            <li><span>2</span><strong>Explore</strong><small>Review columns, distributions, and quality.</small></li>
+            <li><span>3</span><strong>Prepare</strong><small>Clean values or remove exact duplicates if needed.</small></li>
+            <li><span>4</span><strong>Configure</strong><small>Choose a prediction task, target, and features.</small></li>
+            <li><span>5</span><strong>Train and compare</strong><small>Run supported models and inspect evaluation.</small></li>
+            <li><span>6</span><strong>Review</strong><small>Read predictions and relevant visualizations.</small></li>
+            <li><span>7</span><strong>Download</strong><small>Save the generated prediction or prepared data.</small></li>
+          </ol>
+        </section>
+
+        <section class="about-block about-audience" aria-labelledby="about-audience-heading">
+          <h3 id="about-audience-heading">Who can use it?</h3>
+          <p class="about-copy">AutoML Studio is intended for students learning machine learning, beginners exploring tabular data, developers experimenting with model workflows, data analysts preparing datasets, and AI/ML enthusiasts who want a practical browser-based workspace.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">AutoML Studio</p>
+      <p>Built for faster, data-driven decisions.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

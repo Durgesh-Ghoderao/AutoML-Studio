@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>AutoML Studio</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="predict.html" class="nav-link">Predict Model</a>
+        <a href="clean.html" class="nav-link">Clean Data</a>
+        <a href="duplicates.html" class="nav-link">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="/#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="result-page">
+    <section class="app-card result-card" aria-labelledby="result-title">
+      <p class="result-brand">AutoML Studio</p>
+      <h1 id="result-title">Your Prediction Results</h1>
+      <p id="modeLabel" class="subtitle"></p>
+      <div class="result-actions">
+        <button id="downloadBtn" class="primary-btn" type="button">Download Output</button>
+        <a class="secondary-btn" href="predict.html">Back to Predict Model</a>
+      </div>
+
+      <section id="simpleResult" class="result-section" aria-labelledby="simple-title" hidden>
+        <h2 id="simple-title">Here is what the analysis tells us</h2>
+        <p id="simpleExplanation"></p>
+        <p id="simplePrediction" class="result-meta"></p>
+        <div id="simpleGraphSection" class="result-section" hidden>
+          <h2>Prediction graph</h2>
+          <img id="simpleGraph" class="result-graph" alt="Graph generated from model evaluation results">
+        </div>
+      </section>
+
+      <div id="technicalResult" hidden>
+        <section class="result-section" aria-labelledby="dataset-title">
+          <h2 id="dataset-title">Dataset and model</h2>
+          <div class="result-grid">
+            <dl><dt>Problem type</dt><dd id="problemType"></dd><dt>Rows</dt><dd id="rowCount"></dd></dl>
+            <dl><dt>Columns</dt><dd id="columnCount"></dd><dt>Target column</dt><dd id="targetColumn"></dd></dl>
+            <dl><dt>Selected features</dt><dd id="selectedFeatures"></dd></dl>
+            <dl><dt>Selected algorithm</dt><dd id="selectedModel"></dd></dl>
+          </div>
+          <h3>Preprocessing</h3>
+          <ul id="preprocessingList"></ul>
+          <h3>Model feature importance</h3>
+          <div id="importanceTable" class="result-table-wrap"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="metrics-title">
+          <h2 id="metrics-title">Performance metrics</h2>
+          <div id="metricsTable" class="result-table-wrap"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="evaluation-title">
+          <h2 id="evaluation-title">Evaluation and model comparison</h2>
+          <div id="comparisonTable" class="result-table-wrap"></div>
+          <div id="evaluationTable" class="result-table-wrap"></div>
+        </section>
+
+        <section class="result-section" aria-labelledby="technical-graph-title">
+          <h2 id="technical-graph-title">Technical graph</h2>
+          <img id="technicalGraph" class="result-graph" alt="Graph generated from model evaluation results" hidden>
+          <p id="noGraphMessage" hidden>No graph was generated for this result.</p>
+        </section>
+      </div>
+      <p id="resultError" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <script src="nav.js"></script>
+  <script>
+    (() => {
+      const data = JSON.parse(sessionStorage.getItem("resultData") || "null");
+      const error = document.getElementById("resultError");
+      const showError = (message) => { error.textContent = message; error.hidden = false; };
+      const addCell = (row, value, tag = "td") => {
+        const cell = document.createElement(tag);
+        cell.textContent = value == null ? "—" : String(value);
+        row.appendChild(cell);
+      };
+      const renderTable = (containerId, headers, rows) => {
+        const container = document.getElementById(containerId);
+        container.replaceChildren();
+        if (!rows || !rows.length) {
+          const note = document.createElement("p");
+          note.textContent = "No calculated values are available for this section.";
+          container.appendChild(note);
+          return;
+        }
+        const table = document.createElement("table");
+        table.className = "result-table";
+        const thead = table.createTHead().insertRow();
+        headers.forEach((header) => addCell(thead, header, "th"));
+        const tbody = table.createTBody();
+        rows.forEach((values) => {
+          const row = tbody.insertRow();
+          values.forEach((value) => addCell(row, value));
+        });
+        container.appendChild(table);
+      };
+
+      if (!data || !data.explanation_mode || !data.problem_type) {
+        showError("No complete result data was found. Return to Predict Model and run an analysis.");
+        document.getElementById("downloadBtn").disabled = true;
+        return;
+      }
+
+      const predictionLabel = data.problem_type === "classification" ? "Example predicted category" :
+        data.problem_type === "clustering" ? "Example assigned cluster" : "Example predicted value";
+      const predictions = Array.isArray(data.predictions) ? data.predictions : [];
+      const formatSimplePrediction = (value) => {
+        if (data.problem_type !== "regression") return String(value);
+        const number = Number(value);
+        if (!Number.isFinite(number)) return String(value);
+        if (Math.abs(number) >= 10) {
+          const rounded = Math.sign(number) * Math.floor(Math.abs(number) + 0.5);
+          return new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(rounded);
+        }
+        return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(number);
+      };
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!data.download_file) { showError("The generated Excel output is not available."); return; }
+        window.location.href = "/download/" + encodeURIComponent(data.download_file);
+      });
+
+      if (data.explanation_mode === "non-technical") {
+        document.getElementById("modeLabel").textContent = "Non-Technical explanation";
+        document.getElementById("simpleResult").hidden = false;
+        document.getElementById("simpleExplanation").textContent = data.explanation || "The model completed, but no simple summary is available.";
+        if (predictions.length) {
+          document.getElementById("simplePrediction").textContent = `${predictionLabel}: ${formatSimplePrediction(predictions[0])}`;
+        } else {
+          document.getElementById("simplePrediction").hidden = true;
+        }
+        if (data.graph) {
+          document.getElementById("simpleGraphSection").hidden = false;
+          document.getElementById("simpleGraph").src = "data:image/png;base64," + data.graph;
+        }
+        return;
+      }
+
+      document.getElementById("modeLabel").textContent = "Technical analysis";
+      document.getElementById("technicalResult").hidden = false;
+      document.getElementById("problemType").textContent = data.problem_type;
+      document.getElementById("rowCount").textContent = data.dataset?.rows ?? "—";
+      document.getElementById("columnCount").textContent = data.dataset?.columns ?? "—";
+      document.getElementById("targetColumn").textContent = data.dataset?.target_column || "Not applicable";
+      document.getElementById("selectedFeatures").textContent = (data.dataset?.selected_features || []).join(", ") || "—";
+      document.getElementById("selectedModel").textContent = data.model || "—";
+
+      const preprocessing = document.getElementById("preprocessingList");
+      (data.preprocessing || []).forEach((item) => { const li = document.createElement("li"); li.textContent = item; preprocessing.appendChild(li); });
+      renderTable("metricsTable", ["Metric", "Value"], Object.entries(data.metrics || {}).map(([key, value]) => [key, Number(value).toPrecision(5)]));
+      renderTable("comparisonTable", ["Model", "Evaluation"], (data.comparison || []).map((item) => [item.model, Object.entries(item).filter(([key]) => key !== "model").map(([key, value]) => `${key}: ${Number(value).toPrecision(5)}`).join(" · ")]));
+      renderTable("importanceTable", ["Feature", "Importance"], (data.feature_importance || []).map((item) => [item.feature, Number(item.importance).toPrecision(5)]));
+
+      if (data.confusion_matrix) {
+        const labels = data.confusion_matrix.labels || [];
+        renderTable("evaluationTable", ["Actual / Predicted", ...labels], data.confusion_matrix.values.map((values, index) => [labels[index], ...values]));
+      } else if (data.actual_evaluation) {
+        const actual = data.actual_evaluation.actual || [];
+        const predicted = data.actual_evaluation.predicted || [];
+        renderTable("evaluationTable", ["Actual", "Predicted"], actual.map((value, index) => [value, predicted[index]]));
+      } else if (data.cluster_counts) {
+        renderTable("evaluationTable", ["Cluster", "Records"], Object.entries(data.cluster_counts));
+      }
+      if (data.graph) {
+        const graph = document.getElementById("technicalGraph");
+        graph.src = "data:image/png;base64," + data.graph;
+        graph.hidden = false;
+      } else {
+        document.getElementById("noGraphMessage").hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>

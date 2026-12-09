@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/"><span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>AutoML Studio</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="predict.html" class="nav-link">Predict Model</a>
+        <a href="clean.html" class="nav-link is-active" aria-current="page">Clean Data</a>
+        <a href="duplicates.html" class="nav-link">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="/#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page clean-page">
+    <section class="app-card clean-card" aria-labelledby="clean-title">
+      <header class="app-header">
+        <p class="eyebrow">AutoML Studio</p>
+        <h1 id="clean-title">Clean Dataset</h1>
+        <p class="subtitle">Identify and fix data-quality issues in your dataset.</p>
+      </header>
+
+      <section aria-labelledby="upload-heading" class="clean-section">
+        <h2 id="upload-heading">Upload dataset</h2>
+        <div id="drop-zone" class="clean-drop-zone" tabindex="0" role="button" aria-label="Choose a CSV or Excel dataset, or drop it here">
+          <p class="drop-title">Drop your dataset here</p>
+          <p class="columns-note">CSV, XLS, or XLSX · up to 25 MB</p>
+        </div>
+        <div class="browse-row">
+          <button id="browse-dataset" class="secondary-btn" type="button">Browse files</button>
+          <input id="clean-file" class="file-input" type="file" accept=".csv,.xls,.xlsx" aria-label="Dataset file">
+        </div>
+        <p id="clean-status" class="clean-status" role="status" aria-live="polite"></p>
+        <p id="clean-error" class="clean-error" role="alert" hidden></p>
+        <div id="uploaded-summary" class="clean-summary" hidden>
+          <strong id="uploaded-name"></strong>
+          <span id="uploaded-dimensions"></span>
+        </div>
+      </section>
+
+      <section id="quality-section" class="clean-section" aria-labelledby="quality-heading" hidden>
+        <div class="clean-section-heading">
+          <div>
+            <h2 id="quality-heading">Dataset quality analysis</h2>
+            <p class="columns-note">Whitespace-only cells are counted with missing values. No quality score is calculated.</p>
+          </div>
+        </div>
+        <div id="quality-summary" class="quality-summary"></div>
+        <div class="table-scroll">
+            <table class="clean-table column-analysis-table">
+            <thead>
+              <tr>
+                <th scope="col">Column</th>
+                <th scope="col">Data type</th>
+                <th scope="col">Missing</th>
+                <th scope="col">Missing %</th>
+                <th scope="col">Blank cells</th>
+                <th scope="col">Whitespace to trim</th>
+                <th scope="col">Infinite</th>
+                <th scope="col">Suggested action</th>
+                <th scope="col">Missing-value action</th>
+                <th scope="col">Type conversion</th>
+              </tr>
+            </thead>
+            <tbody id="column-analysis-body"></tbody>
+          </table>
+        </div>
+
+        <fieldset class="clean-options">
+          <legend>Additional cleaning options</legend>
+          <label><input id="trim-whitespace" type="checkbox"> Remove leading and trailing whitespace from text cells</label>
+          <label><input id="treat-blanks" type="checkbox" checked> Treat whitespace-only cells as missing values</label>
+          <label><input id="replace-infinity" type="checkbox"> Replace positive and negative infinity with missing values</label>
+          <p id="infinity-note" class="columns-note"></p>
+        </fieldset>
+        <p id="row-removal-estimate" class="columns-note"></p>
+        <button id="apply-cleaning" class="primary-btn" type="button" disabled>Apply Cleaning</button>
+      </section>
+
+      <section id="cleaned-section" class="clean-section" aria-labelledby="cleaned-heading" hidden>
+        <h2 id="cleaned-heading">Cleaned dataset</h2>
+        <p id="clean-success" class="clean-success" role="status"></p>
+        <div class="table-scroll">
+          <table class="clean-table comparison-table">
+            <thead><tr><th scope="col">Statistic</th><th scope="col">Original</th><th scope="col">Cleaned</th></tr></thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
+        <h3>Cleaning operations</h3>
+        <ul id="operations-list" class="operations-list"></ul>
+        <h3 id="preview-heading">Cleaned preview (first 50 rows)</h3>
+        <div id="cleaned-preview" class="table-scroll"></div>
+        <div class="clean-downloads">
+          <button id="download-csv" class="primary-btn" type="button">Download CSV</button>
+          <button id="download-xlsx" class="secondary-btn" type="button">Download Excel (.xlsx)</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">AutoML Studio</p>
+      <p>Built for faster, data-driven decisions.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="clean.js"></script>
+</body>
+</html>

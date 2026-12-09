@@ -1,0 +1,9 @@
+Flask
+flask-cors
+numpy
+pandas
+matplotlib
+scikit-learn
+openpyxl
+xlrd>=2.0.1
+xlwt>=1.3.0

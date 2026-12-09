@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>
+        AutoML Studio
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="predict.html" class="nav-link is-active">Predict Model</a>
+        <a href="clean.html" class="nav-link">Clean Data</a>
+        <a href="duplicates.html" class="nav-link">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="/#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page clean-page">
+    <section class="app-card predict-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <h1 id="app-title">Predict Model</h1>
+        <p class="subtitle">
+          Upload your dataset, choose your problem type, and define input columns for analysis.
+        </p>
+      </header>
+
+      <form id="dataset-form" class="dataset-form" novalidate>
+        <div class="form-group">
+          <label for="datasetFile">Dataset File (CSV or Excel)</label>
+          <div class="file-upload-row">
+            <input
+              id="datasetFile"
+              name="dataset_file"
+              class="file-input"
+              type="file"
+              accept=".csv,.xls,.xlsx"
+              required
+            >
+            <button type="button" id="file-trigger" class="secondary-btn">Choose File</button>
+          </div>
+          <p id="selected-file-name" class="file-name" aria-live="polite">No file selected</p>
+        </div>
+
+        <div id="available-columns-section" class="form-group columns-section" hidden>
+          <div class="columns-header">
+            <label>Available Columns</label>
+            <button type="button" id="copy-columns-btn" class="secondary-btn copy-btn">Copy All</button>
+          </div>
+          <p class="columns-note">Copy and paste these names into the target/input fields.</p>
+          <div id="available-columns" class="columns-list" aria-live="polite"></div>
+          <p id="column-copy-status" class="columns-note column-copy-status" aria-live="polite" hidden></p>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Problem Type</legend>
+          <div class="radio-grid">
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Classification" required>
+              <span>Classification</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Regression">
+              <span>Regression</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Clustering">
+              <span>Clustering</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-group explanation-mode">
+          <legend>Result Explanation Mode</legend>
+          <div class="explanation-options">
+            <label class="explanation-option">
+              <input type="radio" name="explanation_mode" value="non-technical" checked>
+              <span><strong>Non-Technical</strong><small>Simple explanation for beginners and non-technical users.</small></span>
+            </label>
+            <label class="explanation-option">
+              <input type="radio" name="explanation_mode" value="technical">
+              <span><strong>Technical</strong><small>Detailed machine learning analysis for technical users.</small></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="target-column">Target Column</label>
+          <input
+            id="target-column"
+            class="text-input"
+            type="text"
+            placeholder="e.g. price, class_label"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="input-count">Number of Inputs</label>
+          <input
+            id="input-count"
+            class="text-input"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Enter a positive integer"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Input Column Names</label>
+          <div id="dynamic-inputs" class="dynamic-inputs" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="primary-btn">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">AutoML Studio</p>
+      <p>Built for faster, data-driven decisions.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

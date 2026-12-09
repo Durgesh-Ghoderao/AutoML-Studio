@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <title>AutoML Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-logo-container"><img class="brand-logo" src="/assets/automl-studio-logo.png" alt=""></span>
+        AutoML Studio
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="predict.html" class="nav-link">Predict Model</a>
+        <a href="clean.html" class="nav-link">Clean Data</a>
+        <a href="duplicates.html" class="nav-link is-active">Find Duplicates</a>
+        <a href="analyzer.html" class="nav-link">Dataset Analyzer</a>
+        <a href="assistant.html" class="nav-link">AI Assistant</a>
+        <a href="/#about" class="nav-link">About</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">☾</button>
+      </nav>
+    </div>
+  </header>
+  <main class="page clean-page">
+    <section class="app-card clean-card duplicate-card" aria-labelledby="duplicate-title">
+      <header class="app-header">
+        <p class="eyebrow">AutoML Studio</p>
+        <h1 id="duplicate-title">Find Duplicate Data</h1>
+        <p class="subtitle">Identify exact repeated rows, keep the first occurrence, and download a deduplicated dataset.</p>
+      </header>
+
+      <section class="clean-section" aria-labelledby="duplicate-upload-heading">
+        <h2 id="duplicate-upload-heading">Upload dataset</h2>
+        <form id="duplicate-form" class="duplicate-upload-form">
+          <label for="duplicate-file">Choose a CSV or Excel file</label>
+          <input id="duplicate-file" class="text-input duplicate-file-input" type="file" accept=".csv,.xls,.xlsx" required>
+          <p id="duplicate-filename" class="columns-note">CSV, XLS, or XLSX · up to 25 MB</p>
+          <button id="analyze-duplicates" class="primary-btn" type="submit">Analyze Dataset</button>
+        </form>
+        <p id="duplicate-status" class="clean-status" role="status" aria-live="polite"></p>
+        <p id="duplicate-error" class="clean-error" role="alert" hidden></p>
+      </section>
+
+      <section id="duplicate-results" class="clean-section" aria-labelledby="duplicate-overview-heading" hidden>
+        <div class="clean-section-heading">
+          <div>
+            <h2 id="duplicate-overview-heading">Dataset overview</h2>
+            <p id="duplicate-source" class="columns-note"></p>
+          </div>
+        </div>
+        <div class="quality-summary">
+          <div class="quality-stat"><span>Total Rows</span><strong id="stat-total-rows">0</strong></div>
+          <div class="quality-stat"><span>Total Columns</span><strong id="stat-total-columns">0</strong></div>
+          <div class="quality-stat"><span>Duplicate Rows</span><strong id="stat-duplicate-rows">0</strong></div>
+          <div class="quality-stat"><span>Unique Rows</span><strong id="stat-unique-rows">0</strong></div>
+        </div>
+
+        <section class="duplicate-records-section" aria-labelledby="duplicate-records-heading">
+          <h2 id="duplicate-records-heading">Duplicate detection results</h2>
+          <p id="duplicate-result-summary" class="columns-note"></p>
+          <p id="no-duplicates" class="duplicate-empty" hidden>No duplicate records found in this dataset.</p>
+          <div id="duplicate-table-wrap" class="table-scroll" hidden>
+            <table class="clean-table duplicate-table">
+              <thead id="duplicate-table-head"></thead>
+              <tbody id="duplicate-table-body"></tbody>
+            </table>
+          </div>
+          <div id="duplicate-pagination" class="duplicate-pagination" hidden>
+            <button id="duplicate-previous" class="secondary-btn" type="button">Previous</button>
+            <span id="duplicate-page-label" class="columns-note"></span>
+            <button id="duplicate-next" class="secondary-btn" type="button">Next</button>
+          </div>
+          <button id="remove-duplicates" class="primary-btn" type="button" hidden>Remove Duplicates</button>
+        </section>
+      </section>
+
+      <section id="deduplicated-section" class="clean-section" aria-labelledby="deduplicated-heading" hidden>
+        <h2 id="deduplicated-heading">Cleaned dataset</h2>
+        <p id="deduplicated-success" class="clean-success" role="status"></p>
+        <div class="quality-summary">
+          <div class="quality-stat"><span>Total Rows</span><strong id="clean-total-rows">0</strong></div>
+          <div class="quality-stat"><span>Total Columns</span><strong id="clean-total-columns">0</strong></div>
+          <div class="quality-stat"><span>Duplicate Rows</span><strong id="clean-duplicate-rows">0</strong></div>
+          <div class="quality-stat"><span>Unique Rows</span><strong id="clean-unique-rows">0</strong></div>
+        </div>
+        <h3>Cleaned dataset preview (first 50 rows)</h3>
+        <div class="table-scroll">
+          <table class="clean-table duplicate-table">
+            <thead id="cleaned-preview-head"></thead>
+            <tbody id="cleaned-preview-body"></tbody>
+          </table>
+        </div>
+        <button id="download-cleaned" class="primary-btn" type="button">Download Cleaned Dataset</button>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">AutoML Studio</p>
+      <p>Built for faster, data-driven decisions.</p>
+    </div>
+  </footer>
+  <script src="nav.js"></script>
+  <script src="duplicates.js"></script>
+</body>
+</html>
